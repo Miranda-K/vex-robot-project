@@ -7,6 +7,7 @@
 #include "vex.h"
 using namespace vex;
 brain Brain;
+
 #define waitUntil(condition) \
 do { \
 	wait(5,msec); \
@@ -191,7 +192,7 @@ bool moveMotorTo(motor &m,double targetMotorDeg,int speed,const char * name,bool
 	return reached;
 }
 
-// rotateBase
+// rotateBase, non trivial function #1
 void rotateBase(double targetDeg,int speed,bool &jammed) {
 	targetDeg= clampD(targetDeg,BASE_MIN_DEG,BASE_MAX_DEG);
 	double start= baseAngle();
@@ -224,13 +225,13 @@ void rotateBase(double targetDeg,int speed,bool &jammed) {
 	}
 }
 
-// tiltElbow
+// tiltElbow , non trivial function #3
 void tiltElbow(double targetDeg,int speed,bool &jammed) {
 	targetDeg= clampD(targetDeg,ELBOW_MIN_DEG,ELBOW_MAX_DEG);
 	moveMotorTo(ElbowMotor,targetDeg*ELBOW_RATIO,speed,"Elbow",jammed);
 }
 
-// extendCarriage
+// extendCarriage, non trivial function #4
 void extendCarriage(double cm,int speed,bool &jammed) {
 	if(CM_PER_DEG<=0) {
 		showMessage("Set","CM_PER_DEG");
@@ -241,7 +242,7 @@ void extendCarriage(double cm,int speed,bool &jammed) {
 	moveMotorTo(CarriageMotor,cm/CM_PER_DEG,speed,"Carriage",jammed);
 }
 
-// nudge
+// nudge, non trivial function #5
 int nudge(int times,int speed,bool &buttonRequested,bool &pushDetected) {
 	int hits =0;
 	int pokes=0;
@@ -293,7 +294,7 @@ int nudge(int times,int speed,bool &buttonRequested,bool &pushDetected) {
 	return hits;
 }
 
-// scanBed
+// scanBed, non trivial function #2
 int scanBed(int startDeg,bool skipCurrent,int &headMm,bool &jammed) {
 	headMm =-1;
 	bool pastCurrent= !skipCurrent;
@@ -389,7 +390,7 @@ void drawGame(Car cars[],int playerLane,int playerY,int score,int rounds) {
 	Brain.Screen.render();
 }
 
-// awakeCheck
+// awakeCheck, non trivial function #6
 bool awakeCheck(int rounds) {
 	waitForRelease();
 	for(int n=3; n>=1; n--) {
